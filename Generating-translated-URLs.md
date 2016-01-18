@@ -15,6 +15,6 @@ url_for(controller: '...', action: '...', locale: '...', only_path: true)
 ```
 
 ## FriendlyId / Globalize
-Please keep in mind that this will not work with localized slugs. You will need a custom implementation to deal with this case.
+Please keep in mind that this approach will not work with localized slugs. You will need a custom implementation to deal with this case.
 
-Refers to: [`107#issuecomment-127024062`](https://github.com/enriclluelles/route_translator/pull/107#issuecomment-127024062)
+More info here: [`107#issuecomment-127024062`](https://github.com/enriclluelles/route_translator/pull/107#issuecomment-127024062)
