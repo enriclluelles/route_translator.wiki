@@ -15,6 +15,93 @@ url_for(controller: '...', action: '...', locale: '...', only_path: true)
 ```
 
 ## FriendlyId / Globalize
-Please keep in mind that this approach will not work with localized slugs. You will need a custom implementation to deal with this case.
+Please keep in mind that localized slugs needs extra code.
 
-More info here: [`107#issuecomment-127024062`](https://github.com/enriclluelles/route_translator/pull/107#issuecomment-127024062)
+You will need a custom implementation to deal with this case, in this paragraph we will provide some approaches. Feel free to move this code where you think it belongs (helpers, presenters...) and please edit this wiki if you have better suggestions.
+
+Let's say we have the following:
+```rb
+# app/controllers/articles_controller.rb
+class ArticlesController < ApplicationController
+  before_action :set_article, only: :show
+
+  private
+
+  def set_article
+    @article = Article.friendly.find(params[:id])
+  end
+end
+
+# app/models/article.rb
+class Article < ApplicationRecord
+  extend FriendlyId
+
+  translates :title, :slug
+
+  friendly_id :title, use: %i[globalize slugged]
+end
+
+# config/routes.rb
+Rails.application.routes.draw do
+  # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
+  localized do
+    resources :articles, only: %i[index show]
+  end
+end
+```
+
+### Solution 1: Set translated urls in a before action
+
+```rb
+# app/controllers/articles_controller
+class ArticlesController < ApplicationController
+  before_action :set_article, only: :show
+  append_before_action :set_localized_urls, only: :show
+
+  private
+
+  def set_article
+    @article = Article.friendly.find(params[:id])
+  end
+
+  def set_localized_urls
+    @localized_urls = I18n.available_locales.each_with_object({}) do |locale, obj|
+      obj[locale] = I18n.with_locale(locale) { article_path(@article) }
+    end
+  end
+end
+```
+
+```erb
+<!-- app/views/articles/show.html.erb -->
+<dl>
+  <% @localized_urls.each do |locale, url| %>
+    <dt><%= locale.to_s %></dt>
+    <dd><%= link_to url, url %></dd>
+  <% end %>
+</dl>
+```
+
+### Solution 2: Use url_for in a localized block
+```erb
+<!-- app/views/articles/show.html.erb -->
+<dl>
+  <% I18n.available_locales.each do |locale| %>
+    <dt><%= locale.to_s %></dt>
+    <dd><%= I18n.with_locale(locale) { link_to url_for(@article), url_for(@article) } %></dd>
+  <% end %>
+</dl>
+```
+
+### Solution 3: Use article_path in a localized block
+```erb
+<!-- app/views/articles/show.html.erb -->
+<dl>
+  <% I18n.available_locales.each do |locale| %>
+    <dt><%= locale.to_s %></dt>
+    <dd><%= I18n.with_locale(locale) { link_to article_path(@article), article_path(@article) } %></dd>
+  <% end %>
+</dl>
+```
+
+Ref: [`107#issuecomment-127024062`](https://github.com/enriclluelles/route_translator/pull/107#issuecomment-127024062)
