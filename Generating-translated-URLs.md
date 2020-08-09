@@ -2,7 +2,7 @@ If you would like to generate localized URLs in all available locales to link al
 
 ```ruby
 <% I18n.available_locales.each do |locale| %>
-  <%= link_to locale, url_for(locale: locale.to_s, only_path: true) %>
+  <%= link_to locale, url_for(locale: locale.to_s, only_path: true), rel: 'alternate', hreflang: locale.to_s %>
 <% end %>
 ```
 
@@ -77,7 +77,7 @@ end
 <dl>
   <% @localized_urls.each do |locale, url| %>
     <dt><%= locale.to_s %></dt>
-    <dd><%= link_to url, url %></dd>
+    <dd><%= link_to url, url, rel: 'alternate', hreflang: locale.to_s %></dd>
   <% end %>
 </dl>
 ```
@@ -88,7 +88,7 @@ end
 <dl>
   <% I18n.available_locales.each do |locale| %>
     <dt><%= locale.to_s %></dt>
-    <dd><%= I18n.with_locale(locale) { link_to url_for(@article), url_for(@article) } %></dd>
+    <dd><%= I18n.with_locale(locale) { link_to url_for(@article), url_for(@article), rel: 'alternate', hreflang: locale.to_s } %></dd>
   <% end %>
 </dl>
 ```
@@ -99,9 +99,11 @@ end
 <dl>
   <% I18n.available_locales.each do |locale| %>
     <dt><%= locale.to_s %></dt>
-    <dd><%= I18n.with_locale(locale) { link_to article_path(@article), article_path(@article) } %></dd>
+    <dd><%= I18n.with_locale(locale) { link_to article_path(@article), article_path(@article), rel: 'alternate', hreflang: locale.to_s } %></dd>
   <% end %>
 </dl>
 ```
 
-Ref: [`107#issuecomment-127024062`](https://github.com/enriclluelles/route_translator/pull/107#issuecomment-127024062)
+Ref:
+- [`107#issuecomment-127024062`](https://github.com/enriclluelles/route_translator/pull/107#issuecomment-127024062)
+- https://www.w3.org/TR/2014/REC-html5-20141028/links.html#links-created-by-a-and-area-elements
