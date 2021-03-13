@@ -1,4 +1,4 @@
-If you would like to generate localized URLs in all available locales to link alternative versions of current page, you can use the following syntax:
+Use the following syntax to generate localized URLs in all available locales to link alternative versions of the current page:
 
 ```ruby
 <% I18n.available_locales.each do |locale| %>
@@ -6,7 +6,9 @@ If you would like to generate localized URLs in all available locales to link al
 <% end %>
 ```
 
-Bear in mind mandatory conversion of `I18n.available_locales` symbols to string (`locale.to_s`) in the example above. Adding `only_path` will generate relative URLs instead of absolute ones.
+The `only_path` option generates relative URLs instead of absolute ones.
+
+**HEADS-UP!** The `locale` symbol must be converted to string (`locale.to_s`).
 
 To generate URL for a different page you can specify controller's action in the `url_for` call:
 
@@ -15,9 +17,10 @@ url_for(controller: '...', action: '...', locale: '...', only_path: true)
 ```
 
 ## FriendlyId / Globalize
-Please keep in mind that localized slugs needs extra code.
 
-You will need a custom implementation to deal with this case, in this paragraph we will provide some approaches. Feel free to move this code where you think it belongs (helpers, presenters...) and please edit this wiki if you have better suggestions.
+Localized slugs needs extra code, and you will need a custom implementation to deal with this use case.
+
+This paragraph provides some example approaches. Feel free to move this code where you think it belongs (helpers, presenters...) and please edit this wiki if you have better suggestions.
 
 Let's say we have the following:
 ```rb
@@ -82,7 +85,7 @@ end
 </dl>
 ```
 
-### Solution 2: Use url_for in a localized block
+### Solution 2: Use `url_for` in a localized block
 ```erb
 <!-- app/views/articles/show.html.erb -->
 <dl>
@@ -93,7 +96,7 @@ end
 </dl>
 ```
 
-### Solution 3: Use article_path in a localized block
+### Solution 3: Use `article_path` in a localized block
 ```erb
 <!-- app/views/articles/show.html.erb -->
 <dl>
