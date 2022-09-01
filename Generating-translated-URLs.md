@@ -8,7 +8,9 @@ Use the following syntax to generate localized URLs in all available locales to 
 
 The `only_path` option generates relative URLs instead of absolute ones.
 
-**HEADS-UP!** The `locale` symbol must be converted to string (`locale.to_s`).
+**HEADS-UP!**
+- The `locale` symbol must be converted to string (`locale.to_s`)
+- `url_for` is subject to limitations of Rails' `url_for`, so it may not work for all use cases (ref: [#269](https://github.com/enriclluelles/route_translator/issues/269))
 
 To generate URL for a different page you can specify controller's action in the `url_for` call:
 
