@@ -1,4 +1,4 @@
-Use the following syntax to generate localized URLs in all available locales to link alternative versions of the current page:
+The following syntax may generate localized URLs in all available locales to link alternative versions of the current page for basic use cases:
 
 ```ruby
 <% I18n.available_locales.each do |locale| %>
